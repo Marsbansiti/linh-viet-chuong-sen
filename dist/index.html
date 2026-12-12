@@ -1,0 +1,33 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#041c21"><title>Linh Việt · Chuông Sen</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle fill='%23053339' cx='16' cy='16' r='16'/%3E%3Cpath d='M16 25Q2 24 3 11L11 15Q10 9 16 3Q22 9 21 15L29 11Q30 24 16 25Z' fill='%23fcd070'/%3E%3C/svg%3E">
+<link rel="preload" href="art/forest.webp" as="image"><link rel="preload" href="fonts/title.woff" as="font" type="font/woff" crossorigin>
+<link href="game.css" rel="stylesheet"></head><body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<linearGradient id="ruby" x1="0" x2=".2" y1="0" y2="1"><stop stop-color="#ff8d68"/><stop offset=".42" stop-color="#fa413e"/><stop offset="1" stop-color="#a00728"/></linearGradient>
+<symbol id="heart" viewBox="0 0 36 33"><path d="M18 30C14 26 2 19 2 10A8.6 8.6 0 0 1 18 6.6A8.6 8.6 0 0 1 34 10C34 19 22 26 18 30Z" fill="url(#ruby)" stroke="#ffd484" stroke-width="1.6"/><path d="M6 10q1.5-5 6-4" fill="none" stroke="#ffe1c0" stroke-width="2.7" stroke-linecap="round"/><path d="M19 27Q31 17 31 12Q29 17 19 22" fill="#960c21"/></symbol>
+<symbol id="book" viewBox="0 0 32 32"><path d="M16 9q-6-4-13-2v18q7-2 13 2 6-4 13-2V7Q22 5 16 9v18"/><path d="M6 11q3-.6 7 1m-7 3q3-.6 7 1m-7 3q3-.6 7 1M21 7v11l2-2.5 2 2.5V6"/></symbol>
+<symbol id="map" viewBox="0 0 32 32"><path d="m3 8 9-4 8 4 9-4v20l-9 4-8-4-9 4ZM12 4v20m8-16v20"/><path stroke-dasharray="1 3" d="M6 21q1-11 9-5t10-4"/><path d="m23 10 4 4m0-4-4 4"/></symbol>
+<symbol id="sound" viewBox="0 0 32 32"><path d="M4 12h5l8-7v22l-8-7H4Z" fill="currentColor"/><path d="M21 11q4 5 0 10m4-14q8 9 0 18" stroke-width="2.4"/></symbol>
+<symbol id="mute" viewBox="0 0 32 32"><path d="M4 12h5l8-7v22l-8-7H4Z" fill="currentColor"/><path d="m22 12 7 8m0-8-7 8" stroke-width="2.4"/></symbol>
+<symbol id="pause" viewBox="0 0 32 32"><path d="M11 8v16m10-16v16" stroke-width="5"/></symbol>
+<symbol id="full" viewBox="0 0 32 32"><path d="M5 12V5h7m8 0h7v7m0 8v7h-7m-8 0H5v-7" stroke-width="2.4"/></symbol>
+<symbol id="close" viewBox="0 0 32 32"><path d="M8 8l16 16M24 8 8 24" stroke-width="2.4"/></symbol>
+<symbol id="cloud" viewBox="0 0 84 22"><path d="M1 14h35c14 0 10-12 23-12 10 0 12 13 2 13-7 0-6-8-1-7m-41 9h29q6 0 8 4m8-4q7-1 10-6h9M32 11q8 0 11-4t8-4"/><path d="m72 5 3-4 3 4-3 4Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="jump" viewBox="0 0 32 32"><path d="m8 21 8-11 8 11" stroke-width="3"/></symbol>
+<symbol id="left" viewBox="0 0 32 32"><path d="M20 7 10 16l10 9" stroke-width="3"/></symbol>
+<symbol id="right" viewBox="0 0 32 32"><path d="m12 7 10 9-10 9" stroke-width="3"/></symbol>
+</defs></svg>
+<main id="game">
+<canvas id="stage" aria-label="Linh Việt"></canvas><div id="wash"></div>
+<div id="hud">
+<div id="stats"><button id="portrait" data-do="journal"><canvas data-sprite="tam" class="face" width="176" height="176"></canvas><b></b></button>
+<div id="meters"><div id="hearts"></div><div id="lotus"><canvas width="100" height="81" data-sprite="lotus"></canvas><strong id="count">0</strong><span>/</span><span>12</span></div></div></div>
+<button data-do="map" id="chapter"><small><i></i><span id="number"></span><i></i></small><strong><svg><use href="#cloud"/></svg><span id="loc"></span><svg><use href="#cloud"/></svg></strong></button>
+<nav><button class="round" data-do="map"><svg><use href="#map"/></svg></button><button data-do="journal" class="round"><svg><use href="#book"/></svg></button><button data-do="audio" id="audio" class="round"></button><button data-do="pause" class="round"><svg><use href="#pause"/></svg></button></nav>
+<div id="keys"></div>
+<div id="touch"><div><button class="round" data-hold="left"><svg><use href="#left"/></svg></button><button class="round" data-hold="right"><svg><use href="#right"/></svg></button></div><div><button class="round" data-do="song"><canvas width="86" height="86" data-sprite="bird"></canvas></button><button class="round" data-do="jump"><svg><use href="#jump"/></svg></button></div></div>
+<button id="lang" data-do="lang"></button><button id="screen" data-do="full"><svg><use href="#full"/></svg></button><button id="action" data-do="interact" hidden></button><output id="toast" aria-live="polite"></output>
+</div><div id="overlay" hidden><section id="panel" role="dialog" aria-modal="true"></section></div>
+<div id="loading"><h2>Linh Việt</h2><small>CHUÔNG SEN</small><progress max="6"></progress></div>
+</main><script src="tales.js"></script><script src="world.js"></script><script src="game.js"></script></body></html>
